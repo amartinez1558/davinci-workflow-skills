@@ -46,6 +46,8 @@ Use visible staging folders, never dot-prefixed hidden ones. After verified deli
 
 Save recoverable milestones before substantial changes and after meaningful results. The user's live manual edit is the next baseline; an old script edit map is not authoritative.
 
+For a smaller download for another editor, use [remote handoff and cleanup](remote-handoff-and-cleanup.md): isolate the package from the master, verify source-rate handles and restored links, and protect dependencies during cleanup.
+
 ## Verify and deliver
 
 Label source time, timeline time and elapsed reviewed-version time. Use exact rational rates and installed API in/out conventions. Confirm a known source frame and destination boundary before bulk timing operations.

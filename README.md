@@ -1,6 +1,6 @@
 # DaVinci Workflow Skills
 
-Reusable DaVinci Resolve skills for AI-assisted video editing. One skill per workflow step, shared by Codex and Claude Code. **Version 0.3.1 · MIT**
+Reusable DaVinci Resolve skills for AI-assisted video editing. One skill per workflow step, shared by Codex and Claude Code. **Version 0.4.0 · MIT**
 
 **Index:** [Review loop](#human-and-agent-review-loop) · [Skills](#skills) · [Prerequisites](#prerequisites) · [Install](#install) · [Prompts and sheets](#prompts-and-sheets) · [Testing](#testing) · [Contribute](#contribute)
 
@@ -11,6 +11,8 @@ The human decides what the video should say and whether the edit works. The agen
 ![Human supplies the brief; the agent assembles a rough cut; human trim and B-roll reviews iterate with agent revisions, followed by finishing, final review and authorized delivery.](docs/assets/human-review-loop.svg)
 
 Read the [human review guide](docs/human-review-workflow.md) for what to supply, a simple trim table, precise B-roll requests, manual-edit preservation and final review. Reviews can be bundled; the agent carries forward choices and export authorization already given.
+
+For another editor who should not download every intake folder, see [compact remote handoffs and cleanup](docs/remote-handoff-and-cleanup.md). For subtitle-size revisions and captions around name cards, see [caption styling and visibility](skills/davinci-titles/references/captions.md).
 
 ## Skills
 
@@ -45,7 +47,7 @@ Use a step directly or follow the [workflow contract](docs/workflow-contract.md)
 With a current Codex CLI:
 
 ~~~sh
-codex plugin marketplace add amartinez1558/davinci-workflow-skills --ref v0.3.1
+codex plugin marketplace add amartinez1558/davinci-workflow-skills --ref v0.4.0
 codex plugin add davinci-workflow@davinci-workflow-skills
 ~~~
 
@@ -63,7 +65,7 @@ Start a new session. For an exact version, clone the tag below, then use /plugin
 ### Clone or install individual skills
 
 ~~~sh
-git clone --branch v0.3.1 --depth 1 https://github.com/amartinez1558/davinci-workflow-skills.git
+git clone --branch v0.4.0 --depth 1 https://github.com/amartinez1558/davinci-workflow-skills.git
 ~~~
 
 Copy desired skill folders into your client's skill directory: current Codex uses ~/.agents/skills/ and Claude Code uses ~/.claude/skills/. Review before overwriting existing same-name skills. Keep the clone for prompts and templates. No install script changes your assistant settings.

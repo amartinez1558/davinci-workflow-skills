@@ -1,4 +1,4 @@
-# Validation — 0.3.1
+# Validation — 0.4.0
 
 **Index:** [Baseline](#baseline) · [Checks](#checks) · [Behavioral scenarios](#behavioral-scenarios) · [Limits](#limits)
 
@@ -82,6 +82,22 @@ Release checks: the standard-library repository validator, all 12 existing packa
 The prior instructions allowed unspecified staging destinations and only conditional cleanup, without explicitly offering cleanup of older deliveries. Export, Dropbox and the shared layout now require visible staging for new work and finish delivery by verifying final paths before removing redundant task-generated staged files. Previous output versions require a separate user decision with filenames and sizes.
 
 An independent read-only scenario covered a cross-volume copy, unknown pre-existing hidden staging, current drafts, a linked intermediate, two older deliveries and camera originals. It retained unknown files and dependencies, verified the destination before deleting the staged copy, removed only disposable task-owned staging, and asked before deleting older deliveries. Existing hidden folders do not become disposable under the new naming rule. Repository validation, all 12 package/CSV tests and whitespace checks passed. No actual cleanup, cross-volume transfer or Dropbox sync test was performed for this release.
+
+## 0.4.0 captions and compact remote handoffs
+
+The workflow evidence includes later subtitle/name-card revisions, native versus external caption burns, a used-media handoff and dependency-aware cleanup. Package instructions generalize those decisions without shipping the project, media, identities, style presets or licensed dependencies. No live Resolve project was opened or changed to validate this release.
+
+An independent baseline review of the existing instructions found that caption renderer/size ambiguity, caption-free card boundaries and Media Management portability required substantial inference. It also confirmed the existing v0.3.1 staging/older-delivery authorization boundary. This was a coverage-gap review, not a demonstrated runtime failure.
+
+A fresh independent agent applied the draft to three read-only synthetic scenarios:
+
+| Scenario | Observed decision |
+| --- | --- |
+| Explicit native size change, older external reference, disabled card, omitted cues and unrelated render jobs | Use the requested native size without another approval gate; preserve card/cue states; derive visible sidecars separately from the full transcript; render only the owned job and inspect encoded captions. |
+| Lowered cards, caption-free holds, crossing cues, a three-frame fragment, false save result and review before export | Preserve speech; retain readable timed remainders or record/clarify omissions; resolve uncommitted control/save state; show native examples and wait for export authorization. |
+| Five source seconds at each end, mixed rates, speed ramp, incomplete relinks, hard link and imported SRT/WAV dependencies | Use 120/300/600 frames per end at 24000/1001, 60000/1001 and 120000/1001 fps; audit retimes and source edges; make independent copies; restore the final package and protect dependent sources and unapproved older deliveries. |
+
+A separate diff review found no blocking conflicts across the changed skills. Forward review prompted explicit per-end handle semantics, fade-inclusive card intervals and a short standalone UI-persistence safeguard. The repository validator, all 12 existing package/CSV tests, all nine skill-creator frontmatter checks and Git whitespace checks passed. These documentation changes introduce no executable workflow or new dependency.
 
 ## Limits
 

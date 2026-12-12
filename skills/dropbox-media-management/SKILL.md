@@ -2,7 +2,7 @@
 name: dropbox-media-management
 description: Use when managing Dropbox-backed video assets, hydrating originals for Resolve, reclaiming local space with online-only files, or verifying delivery sync without losing originals or working proxies.
 metadata:
-  version: '0.1.1'
+  version: '0.1.2'
 ---
 
 # Dropbox media management
@@ -37,6 +37,8 @@ Use visible temporary folders such as `staging/`, never dot-prefixed hidden stag
 Ask whether the user wants to clean up previous delivered output versions, listing candidate filenames/versions and sizes. Preserve them until that cleanup is approved; a re-export authorizes removal of its own disposable staging, not older deliveries. Do not infer original deletion permission from a request to save local space.
 
 ## Verify delivery and report
+
+Before deleting older generated assets, check dependencies across retained timelines, the Media Pool, Fusion external loaders and handoff packages. Imported subtitle/audio files can remain required even inside `output/` or review folders. Keep unresolved dependencies in place and report them; cleanup authorization does not establish that a candidate is unused. See [remote handoff and cleanup](../../docs/remote-handoff-and-cleanup.md) for portable packages and the dependency audit.
 
 - Confirm the intended local output, size, technical QC, and companion files before checking the cloud copy. Match the cloud filename/version and size where available; inspect playback or downloadability when the task requires delivery confirmation.
 - Record sync observations with their time and scope. Distinguish `locally verified`, `upload pending`, `cloud metadata verified`, and `cloud playback sampled`; do not collapse these into “synced.”

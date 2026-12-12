@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-12
+
+- Add compact remote-edit handoffs: isolate Media Management work from the master, convert handles by source rate, audit retimes/relinks and independent copies, and restore the final archive before calling it portable.
+- Reconcile native versus external caption styles and size units; preserve disabled card/cue states, handle explicitly caption-free card intervals and readable cue remainders, and distinguish full from visible transcripts.
+- Strengthen UI edit/save confirmation, Fusion exception cleanup and animation-modifier checks, settled post-render comparisons and compact render-queue reporting.
+- Audit cleanup dependencies across retained versions and packages, including small imported subtitle/audio sources; retain existing staging, older-delivery authorization and source-preservation boundaries.
+- Document review-before-export gates and focused follow-up exports without project-specific font sizes, opacity presets, private media or licensed assets.
+
 ## 0.3.1 — 2026-11-09
 
 - Require visible staging folders and prefer temporary renders outside Dropbox sync.

@@ -2,7 +2,7 @@
 name: davinci-media
 description: Use when ingesting, organizing, identifying, proxying, or relinking media for DaVinci Resolve, including storage-aware source preparation and recoverable project milestones.
 metadata:
-  version: '0.1.2'
+  version: '0.2.0'
 ---
 
 # DaVinci media
@@ -31,6 +31,12 @@ When bin organization is requested, inventory Media Pool identities and source/p
 7. Attach the derivative using native **Link Proxy Media** or its supported API, retaining the Media Pool item's original path. Verify the resulting proxy path and actual proxy playback. Do not replace the original Media Pool item with the proxy or merely import both and call them linked.
 8. For source replacement, test one timeline item first. Verify original/working frame count, rate, timecode/range and matched source frames, then preserve source handles, speed mapping, framing, grades, effects and audio. Inspect take selection and actual source path after the operation. A rejected retimed-take operation is attempted work, not a conform; retain the working source and report the limit instead of rebuilding or replacing shared media globally.
 9. Record the canonical proxy per source, verification evidence, failures, and any generated extras. Check the expected source count against unique canonical links, not every file in the proxy directory.
+
+## Package used media for another editor
+
+Work in a duplicate of the saved live project; prune older timelines and unused pool items only there. Choose Resolve Media Management copy/trim or proxies according to the requested editing latitude. Verify the installed dialog's handle units: for source-frame controls, convert requested source seconds separately at each source rate and audit retimes and source-edge limits. A copy/relink success flag does not establish portability or independent files.
+
+Restore the resulting archive in isolation, verify required primary/proxy links and dependencies, and compare timing, retimes, graphics, captions and representative picture/audio. Check for links back to the master and shared inodes before treating copied files as independent; never overwrite a possible hard link in place. Document the actual original/working/proxy mix and recipient version/edition/font/effect limits. For the full repository procedure, use [remote handoff and cleanup](../../docs/remote-handoff-and-cleanup.md).
 
 ## Finish and hand off
 

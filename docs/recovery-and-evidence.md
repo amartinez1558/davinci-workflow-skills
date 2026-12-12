@@ -16,6 +16,12 @@ Use when a chat fails, a tool times out, or work resumes in a new session. The l
 - Use native scopes for signal decisions and label decoded-pixel measurements as diagnostics. A lower percentage of output pixels at maximum code after darkening does not establish recovered highlight detail.
 - Keep comparison images small and batched narrowly. Save source paths, full measurements and references locally; concise chat summaries should identify the current milestone and unresolved items.
 
+## UI values and persistence
+
+A changed accessibility value can leave a native control uncommitted or fail to trigger its action. If readback, picture or save results disagree, inspect the real control, commit a numeric edit with Return/focus change or use a supported native interaction, then verify the image and saved state. In some Resolve/Qt controls an open slider transaction can delay saving; a false save result alone does not prove data loss. Inspect current state and logs before retrying, rather than repeating accessibility assignments or force-quitting.
+
+Distinguish a tool permission-review timeout before execution from an application/API timeout with uncertain effects. Follow the tool's retry limit, use the narrowest supported operation and inspect existing output first; neither timeout proves a completed change or an unsafe action. If a supplementary post-delivery backup fails, retain and identify the valid earlier checkpoint and report the missing newer artifact separately from a verified video delivery.
+
 ## Recoverable dependencies
 
 Record source/proxy paths, fonts, LUTs, templates and external effects. A project-export option requesting LUTs/stills is not proof every dependency is embedded. Verify the artifact and retain permitted custom assets plus restoration instructions. Do not redistribute licensed assets without permission. Validate backup existence/content using the available format; an export success flag alone is insufficient.

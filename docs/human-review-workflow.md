@@ -18,6 +18,8 @@ When exploring a new title style, review one main title and a representative nam
 
 Review checkpoints are editorial decisions, not a reason to repeatedly ask permission for already authorized work. The agent can complete ordinary revisions within your brief. An instruction such as “export” carries forward the established format and caption choices. Ask for another preview when a choice remains subjective or materially changes the agreed direction.
 
+If you ask to review before export, the agent should save the edit and show native viewer examples; it waits for your export instruction. A later “set subtitles to 64 and re-export” authorizes that focused adjustment and export without repeating the approval question. Ask which renderer/size was changed when native editable captions and the last video's burned captions differ. “No subtitles while the names show” hides captions for active name-card intervals, not speech/audio or captions belonging to a disabled card.
+
 ## 3. Mark trims in a simple table
 
 Choose the review artifact for the video. For a recap or montage, use `version | elapsed time | shot/action | change | status`, for example “Revision B | 00:18–00:22 | ball throw | hold through landing and reaction | pending.” Review visual grouping, complete actions, rhythm against the supplied music and the ending. A dialogue script or caption track is not needed to review these shots. The dialogue table below applies to spoken sections.
@@ -54,3 +56,5 @@ Once the story is settled, refine titles, shot matching, useful stabilization an
 For your final review, watch and listen through the actual sharing copy on a suitable screen or intended playback device. Check names, quotations, emotional pacing, event accuracy, captions and missing footage. Technical measurements do not replace those judgments or calibrated color review. Give remaining corrections or authorize the agreed delivery. Existing authorization is sufficient; the agent should not invent an extra approval step to perform the export you requested.
 
 The handoff should identify the video and subtitle files, saved project/timeline milestone, external dependencies, remaining requests and checks/limits. “File exists locally” does not establish cloud sync or permission to post it publicly. Sharing beyond the requested destination remains a separate action.
+
+For another Resolve editor, request a [compact editable handoff](remote-handoff-and-cleanup.md) with the footage latitude you need, rather than syncing every intake folder. The opening guide should name the folder to download and any version, font, LUT or effect limitations.

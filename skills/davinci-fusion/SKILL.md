@@ -2,7 +2,7 @@
 name: davinci-fusion
 description: Use when building or repairing Fusion node graphs, editable motion graphics, text shading, animation, alpha, or compositing in DaVinci Resolve.
 metadata:
-  version: '0.1.1'
+  version: '0.1.2'
 ---
 
 # Fusion construction and compositing
@@ -20,10 +20,11 @@ For the broader project workflow, consult [workflow contract](../../docs/workflo
 ## Construct and connect
 
 - Inspect actual node types, connections and supported input IDs before setting values. A successful assignment to an unknown or inactive input does not establish a working effect; read it back and inspect the image.
+- When locking a composition or opening an undo group, ensure exception cleanup unlocks/closes it and inspect partial nodes before retrying. For animation, set/read keys on the actual connected modifier (such as a BezierSpline), not an input proxy assumed to expose the same methods.
 - Keep text, shading, shadow/backing and animation controls editable and named by purpose. Reuse a proven graph for related instances while preserving each instance's text, placement and duration. Avoid repeated script copies tied to version names; separate per-project content from the shared construction.
 - Check merge order, foreground/background inputs, alpha and premultiplication when adding blur, shadows or transparency. Inspect over both bright and dark footage for halos, clipped effect bounds or an unexpected full-frame plate.
 - Preserve composition frame bounds and map animation keys to the item's actual local time. Verify entrance, hold and exit at playback speed; a fully visible middle frame does not prove a fade or animation works.
-- Change spoken captions only when requested or established: suppress only wording fully duplicated by a title for the matching interval, preserving adjacent dialogue and a full transcript. A title or name card alone is not a reason to hide captions.
+- Change spoken captions only within the requested scope: duplicated wording for a duplicate-removal request, or the visible interval for an explicit caption-free card request. A disabled card does not hide its spoken caption. Retain readable cue remainders and a full transcript; do not create brief flashes or delete speech/audio. A card alone is not a reason to hide captions.
 - A native Color FX or adjustment-layer request requires that native effect at its intended scope. A Fusion/raster substitute is not equivalent; use the installed API or UI and verify it exists once.
 
 ## Verify the actual result
