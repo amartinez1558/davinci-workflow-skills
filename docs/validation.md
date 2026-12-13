@@ -1,4 +1,4 @@
-# Validation — 0.4.1
+# Validation — 0.4.2
 
 **Index:** [Baseline](#baseline) · [Checks](#checks) · [Behavioral scenarios](#behavioral-scenarios) · [Limits](#limits)
 

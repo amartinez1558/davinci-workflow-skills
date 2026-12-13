@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-12-13
+
+- Added lessons on crash-safe Fusion overlays (pre-made PNG text plus one live blur, Merge with transparent background for fades, source-frame keyframe units), late frame-rate/resolution changes via a nested timeline, render cleanup and verification, marker feedback handling, and handover sheets built from the final video.
+
 ## 0.4.1 — 2026-12-13
 
 - Added general lessons from a documentary-style sharing video: word-anchored b-roll, subtle face-aware Ken Burns, PNG-sequence film grain, scripting cautions, audio measurement and graded-file conventions.

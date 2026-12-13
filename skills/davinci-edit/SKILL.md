@@ -70,3 +70,10 @@ For the repository's supplemental handoff and operation conventions, read [the w
 - To remove a time range from every track at once, place a temporary clip on a spare top track spanning exactly the range and `DeleteClips([clip], True)` (ripple). Process ranges from last to first. Photo items cut through will split; delete the second half without ripple and `SetEnd` the first half to restore a single Ken Burns move.
 - Find cut points with ffmpeg `silencedetect` on the processed audio (about -32 dB, 0.6 s) rather than transcript gaps alone; keep ~0.5 s of room tone.
 - `TimelineItem.AddTransition({"type":"Smooth Cut","category":"simple","position":"start","alignment":"center","duration":12})` adds Smooth Cut to on-camera jump cuts; cuts covered by b-roll do not need it.
+
+## Marker feedback and handover sheets
+
+- When the user edits the timeline and leaves markers, read every marker on all tracks and the timeline, treat the note as the instruction, make the change, then delete only markers that were resolved. Keep a marker (and ask) when the note is a question or the fix is a judgment call.
+- If a note says a shot looks like an earlier one, compare it by file and by contents against the whole timeline and swap in an unused shot, not just a different take of the same scene. If the user later says to keep a clip they adjusted, keep it and clear the marker.
+- For Ken Burns notes about cut-off faces, preview the framing on the still with the window drawn, then move the keyed window so faces stay inside at both ends of the move; check the valid range for the zoom.
+- Build the handover sheet from the final rendered video, not the plan: video-based timecodes, one row per script line with transcript, what is on screen (b-roll names with times, graphics, fades), a decision column and a notes column. Drop proposal and suggestion columns. Map source time to timeline time through the A-roll clips so cuts and trimmed pauses are reflected.

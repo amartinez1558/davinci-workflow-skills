@@ -43,3 +43,11 @@ If scripting or the UI stops responding, inspect the current state before retryi
 - Real film grain is a static base texture plus fine per-frame noise (fine plus very soft low-frequency noise, luminance only). Do not translate or shift the texture between frames; it reads as jitter. Use identical noise in the background and overlay frames so the texture is continuous.
 - New filenames are safer than overwriting sequence frames: Resolve caches stale media, so import the new sequence and rebuild the tracks.
 - Build the opaque grain background track under b-roll and the rounded-frame overlay track above it from the same contiguous runs of b-roll (gaps of 3 frames or less), and rebuild both whenever b-roll is extended or replaced.
+
+## Keep overlays light and crash-safe
+
+- A heavy comp (wide blur or defocus plus several duplicated text/shadow chains on a full-length adjustment clip) can hang Resolve or crash it at render time. If one piece of the timeline crashes Resolve, suspect that comp first and rebuild it simpler instead of retrying.
+- Prefer a pre-made transparent PNG for static text, drop shadow and darkening (draw it once with an image library at timeline size), placed on its own track, plus one Fusion tool for the part that must be live (for example a single blur on an adjustment clip with a keyed size).
+- To fade a clip in or out inside Fusion, route MediaIn into a Merge as the foreground and give the Merge a transparent Background tool (zero alpha) as the background; a Merge with no background renders black. Keyframe the Merge Blend.
+- Fusion keyframes on retimed or lower-frame-rate clips use the clip's own frame units, not timeline frames. Read the comp's render range and scale fade keys by that ratio, then check frames at the fade start, middle and end.
+- Verify graphics on rendered frames (still export or get_image) before declaring them done; if previews fail while a render is flagged in progress, clear the render first.

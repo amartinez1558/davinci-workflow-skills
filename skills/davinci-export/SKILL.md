@@ -46,3 +46,10 @@ After QC, move the deliverable and required companions into `output/` (or the ag
 Previous delivered output versions are separate from temporary staging. Ask whether the user wants to clean them up, naming the candidate versions and their sizes; keep them until the user approves the specific cleanup. Do not treat a new export as permission to delete older delivered versions.
 
 Report the final path, version, format, size, caption mode, checks performed, and remaining placeholders or review limits. Do not describe decoding or sampled frames as a full editorial, listening, or calibrated-color approval.
+
+## Changing frame rate or resolution late
+
+- A timeline with clips cannot change frame rate. Create a new empty timeline with the target frame rate and resolution set through custom timeline settings, append the finished timeline as one nested clip, and render the new timeline. Say that Resolve converts the frame rate.
+- After stopping or cancelling a render, confirm Resolve no longer reports a render in progress before previewing frames or starting another job; delete cancelled jobs and any partial output files they left (ask before deleting).
+- When the user asks to restart version numbering, export the project and the render with the new number, remove superseded version files only with permission, and keep earlier stage files that are a different step.
+- Finish by checking the output with ffprobe (codec, size, frame rate, duration, audio) and a few extracted frames (graphics, a Ken Burns photo, the ending fade).
