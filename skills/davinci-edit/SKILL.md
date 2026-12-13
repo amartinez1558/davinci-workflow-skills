@@ -2,7 +2,7 @@
 name: davinci-edit
 description: Use when assembling or revising documentaries, event recaps, promos, music montages, or mixed-format videos in DaVinci Resolve, including pacing, action selection, dialogue, captions, and manual edits.
 metadata:
-  version: '0.2.1'
+  version: '0.2.2'
 ---
 
 # DaVinci edit
@@ -56,3 +56,11 @@ When resuming after final manual tweaks, compare the live edit and latest user e
 Compare the result with the live snapshot: unrelated audio, manual B-roll changes, effects, and approved timing should survive. Reconcile every requested change and remaining asset gap before calling the edit ready. State which playback, listening, lip-sync, reading, and color checks actually ran; sampled frames do not establish full human approval.
 
 For the repository's supplemental handoff and operation conventions, read [the workflow contract](../../docs/workflow-contract.md) when available. This skill's essential rules do not depend on that file or on another skill being installed.
+
+## Timeline scripting cautions
+
+- Check the project's timecode mode; non-drop-frame math (frame = h*216000+m*3600+s*60+f at 59.94) gave wrong frames when a drop-frame formula was used.
+- `Project.SaveProject` may be unavailable; use `ProjectManager.SaveProject()` and `ExportProject(name, path, True)`.
+- Scripted calls time out quickly; run long work in a thread, log to a temp file and read it back.
+- Reviewers' timeline markers (with notes) are the feedback channel: read `GetMarkers()` and clip-level `GetMarkers()` before changing anything, and clear placeholder markers when footage is placed.
+- Cover cut points and splices with b-roll; never remove a covering clip without re-checking.

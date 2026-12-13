@@ -1,4 +1,4 @@
-# Validation — 0.4.0
+# Validation — 0.4.1
 
 **Index:** [Baseline](#baseline) · [Checks](#checks) · [Behavioral scenarios](#behavioral-scenarios) · [Limits](#limits)
 
@@ -83,7 +83,7 @@ The prior instructions allowed unspecified staging destinations and only conditi
 
 An independent read-only scenario covered a cross-volume copy, unknown pre-existing hidden staging, current drafts, a linked intermediate, two older deliveries and camera originals. It retained unknown files and dependencies, verified the destination before deleting the staged copy, removed only disposable task-owned staging, and asked before deleting older deliveries. Existing hidden folders do not become disposable under the new naming rule. Repository validation, all 12 package/CSV tests and whitespace checks passed. No actual cleanup, cross-volume transfer or Dropbox sync test was performed for this release.
 
-## 0.4.0 captions and compact remote handoffs
+## 0.4.1 captions and compact remote handoffs
 
 The workflow evidence includes later subtitle/name-card revisions, native versus external caption burns, a used-media handoff and dependency-aware cleanup. Package instructions generalize those decisions without shipping the project, media, identities, style presets or licensed dependencies. No live Resolve project was opened or changed to validate this release.
 

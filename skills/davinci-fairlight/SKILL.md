@@ -2,7 +2,7 @@
 name: davinci-fairlight
 description: Use when synchronizing external dialogue recordings, editing interviews, cleaning and mixing speech with music, or validating final encoded audio in DaVinci Resolve and Fairlight.
 metadata:
-  version: '0.1.3'
+  version: '0.1.4'
 ---
 
 # Dialogue and Fairlight
@@ -42,3 +42,7 @@ Make speech clear, preserve natural delivery, and verify audio in the encoded de
 4. Listen to representative speech, music transitions, edited joins, and the beginning/end; complete a full listen-through and lip-sync review when required for final approval.
 
 Waveform agreement, loudness measurements, and successful decoding do not replace human listening. State explicitly when full listening or lip-sync review remains outstanding. If native playback stalls, use a rendered review file and describe the verification actually performed.
+
+## Program-audio pass (measured)
+
+Join cuts with 20 ms centered crossfades, then high-pass ~75 Hz, light denoise, gentle presence boost and low-mid cut, de-ess, ~2:1 compression and a limiter. Verify with ffmpeg ebur128 (target about -16 LUFS integrated for online sharing, true peak below -1 dBTP) and still do a listening pass.

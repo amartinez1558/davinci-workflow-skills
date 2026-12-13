@@ -2,7 +2,7 @@
 name: davinci-color
 description: Use when diagnosing exposure or color mismatches, comparing originals and proxies, applying input transforms, or matching and validating grades in DaVinci Resolve.
 metadata:
-  version: '0.1.3'
+  version: '0.1.4'
 ---
 
 # Color diagnosis and finishing
@@ -42,3 +42,7 @@ For project-wide practices, consult [workflow contract](../../docs/workflow-cont
 Inspect native scopes and stills. When export is authorized or a current matching render exists, decode a sample through the actual delivery path; otherwise report encoded-output checks deferred. Compare the decoded image with the native result when available; check render proxy/cache settings and actual source paths rather than calling a mixed-source edit an all-original conform. Save the color path, changed shots, original/proxy comparisons, unresolved clipping/noise, and milestone.
 
 State whether review used a calibrated display and whether every shot was checked at original resolution. Sampled frames and metadata cannot establish calibrated color approval or recovered capture detail.
+
+## Graded versus proxy files
+
+Keep graded H.265 files in a clearly named `h265-colored` folder and use those on the timeline. Balance clips by closed loop: grab a still, measure a neutral wall or known white, adjust, re-grab. Use a LUT only as a baseline, not as the whole grade.

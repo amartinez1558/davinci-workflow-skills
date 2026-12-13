@@ -2,7 +2,7 @@
 name: davinci-fusion
 description: Use when building or repairing Fusion node graphs, editable motion graphics, text shading, animation, alpha, or compositing in DaVinci Resolve.
 metadata:
-  version: '0.1.2'
+  version: '0.1.3'
 ---
 
 # Fusion construction and compositing
@@ -35,3 +35,11 @@ For the broader project workflow, consult [workflow contract](../../docs/workflo
 4. Save the project milestone and report changed graphics, intentional caption removals, and review limits. A typography-only request does not authorize an unrequested re-export or changes to picture/audio.
 
 If scripting or the UI stops responding, inspect the current state before retrying. Do not repeatedly add compositions or overwrite the timeline on an uncertain result.
+
+## Animated grain backgrounds and overlays
+
+- ProRes 4444 alpha `.mov` loops may be ignored (rendered opaque) by Resolve; use RGBA PNG sequences instead, imported as one clip.
+- Sequences import at timeline fps; retime each timeline item with `SetSpeed({"Percentage":25.0})`, `RETIME_NEAREST`, then `SetEnd` to the wanted length.
+- Real film grain is a static base texture plus fine per-frame noise (fine plus very soft low-frequency noise, luminance only). Do not translate or shift the texture between frames; it reads as jitter. Use identical noise in the background and overlay frames so the texture is continuous.
+- New filenames are safer than overwriting sequence frames: Resolve caches stale media, so import the new sequence and rebuild the tracks.
+- Build the opaque grain background track under b-roll and the rounded-frame overlay track above it from the same contiguous runs of b-roll (gaps of 3 frames or less), and rebuild both whenever b-roll is extended or replaced.

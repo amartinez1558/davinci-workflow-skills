@@ -2,7 +2,7 @@
 name: davinci-broll
 description: Use when selecting, inspecting, sequencing, or replacing B-roll in DaVinci Resolve, mapping footage to narration, avoiding misleading event coverage, or reporting missing footage.
 metadata:
-  version: '0.1.3'
+  version: '0.1.4'
 ---
 
 # DaVinci B-roll
@@ -73,3 +73,13 @@ When new assets arrive, evaluate each candidate at the intended narration beat; 
 Play revised sequences with narration and inspect all affected transitions. Check the exact identity/event/location match, introduction timing, action order, perceptual repeats, motion, and placeholder visibility. Compare the live checkpoint to ensure other edits, titles, captions, and audio survived. Report completed replacements and remaining exact footage needs, with the version whose timestamps apply. State if only samples were checked; do not claim full viewing or human editorial approval from an automated inventory.
 
 For supplemental repository handoff conventions, read [the workflow contract](../../docs/workflow-contract.md) when available. All essential selection and preservation rules are included here so the skill also works as a standalone copy.
+
+## Placement, Ken Burns and framing lessons
+
+- Anchor each b-roll item to the spoken word it illustrates using a word-level transcript, then cascade minimum durations; b-roll that appears early reads as mismatched. Fill short gaps (under ~5 s) by extending clips or stills so Kevin-style talking-head flickers do not appear between inserts.
+- Never fill a slot with footage that does not match the line; use a red placeholder item plus a marker instead. Do not reuse duplicate or near-duplicate shots, and check alternates (e.g. `name(1)`) when a reviewer asks "repeat?" or "alt?".
+- Stills: extend with `TimelineItem.SetEnd` and animate with a Fusion Transform (`Size=BezierSpline`, `Center=XYPath`, smoothstep keyframes) rather than baking clips. The Dynamic Zoom rectangle is not scriptable.
+- Keep zoom subtle and varied, always large enough to cover the frame hole (cover zoom = max(hole_w/fit_w, hole_h/fit_h) times 1.02-1.06) and drift toward the action or group, never away from faces. Reviewers usually prefer motion that rises or stays centered rather than drifting down.
+- Tag people from context and filenames only; do not identify people by face. Face-group framing boxes may be marked by eye from contact sheets.
+- Stabilize handheld table or close-up shots (`TimelineItem.Stabilize()`).
+- Raw MPEG-2 `.m2v` may not import into Resolve; cut the needed span to H.264 with ffmpeg (deinterlace, square pixels) and place that.

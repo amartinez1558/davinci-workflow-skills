@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-13
+
+- Added general lessons from a documentary-style sharing video: word-anchored b-roll, subtle face-aware Ken Burns, PNG-sequence film grain, scripting cautions, audio measurement and graded-file conventions.
+
 ## 0.4.0 — 2026-12-12
 
 - Add compact remote-edit handoffs: isolate Media Management work from the master, convert handles by source rate, audit retimes/relinks and independent copies, and restore the final archive before calling it portable.
