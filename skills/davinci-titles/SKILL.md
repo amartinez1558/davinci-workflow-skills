@@ -37,3 +37,9 @@ For squares, missing punctuation or unexpected font substitution, identify the e
 Read back text, font, placement, duration, fades and relevant composition inputs. Inspect full-title and name-card states, animation boundaries, glyphs, line wrapping, bright/dark backgrounds and subtitle clearance in Resolve. A design mockup alone is insufficient. If export is authorized, repeat representative checks in the encoded copy; otherwise report that check deferred.
 
 Compare unrelated picture/audio, foreground/background layers, graphics timing and caption cues with the live checkpoint. Suppress only duplicated wording when that is the request; an explicit caption-free interval can also hide other speech captions. Use active card intervals, preserve readable cue remainders outside them and retain the full transcript. Save the style specification, changed instances, font/asset dependencies, intentional cue changes and review limits. Typography-only work does not imply permission to re-export or publish.
+
+## Scripted lower thirds and verse overlays (lessons)
+
+- Insert a Fusion title/composition at the playhead with all lower video tracks and audio locked so it lands on a free top track without rippling the edit; then `SetEnd` for duration and build the look in its Fusion comp.
+- Fusion has no DropShadow tool in scripting: duplicate the text in black, Blur it, offset it with a Transform and merge the white version on top. Animate reveals with BezierSpline keyframes on Merge Blend and a RectangleMask width for an accent line.
+- Verse overlays: put an Adjustment Clip on a top track, add a Fusion comp (it receives the footage as MediaIn), then Defocus plus a black Merge at ~60% and the wrapped text on top. Quote text from the speaker's own reading or a public-domain translation and label the reference.

@@ -64,3 +64,9 @@ For the repository's supplemental handoff and operation conventions, read [the w
 - Scripted calls time out quickly; run long work in a thread, log to a temp file and read it back.
 - Reviewers' timeline markers (with notes) are the feedback channel: read `GetMarkers()` and clip-level `GetMarkers()` before changing anything, and clear placeholder markers when footage is placed.
 - Cover cut points and splices with b-roll; never remove a covering clip without re-checking.
+
+## Removing pauses and Smooth Cut
+
+- To remove a time range from every track at once, place a temporary clip on a spare top track spanning exactly the range and `DeleteClips([clip], True)` (ripple). Process ranges from last to first. Photo items cut through will split; delete the second half without ripple and `SetEnd` the first half to restore a single Ken Burns move.
+- Find cut points with ffmpeg `silencedetect` on the processed audio (about -32 dB, 0.6 s) rather than transcript gaps alone; keep ~0.5 s of room tone.
+- `TimelineItem.AddTransition({"type":"Smooth Cut","category":"simple","position":"start","alignment":"center","duration":12})` adds Smooth Cut to on-camera jump cuts; cuts covered by b-roll do not need it.
