@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 2026-12-14
+
+- Added baked inner-shadow overlays (with separate handling for portrait clips), relinking renamed media, and music option tracks.
+
 ## 0.4.3 — 2026-12-14
 
 - Added lessons from a second feedback round: dialogue speed-ups through an A/V intermediate, waveform-refined sentence-safe cuts and flub fixes, cross-timeline offsets and grades, image-sequence frame rates, rounded masks for portrait clips, one-line subtitle breaking and SRT placement, persistent render settings, music beds and timed rumble filtering, and per-round feedback tabs.

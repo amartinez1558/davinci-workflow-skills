@@ -51,3 +51,4 @@ Join cuts with 20 ms centered crossfades, then high-pass ~75 Hz, light denoise, 
 
 - For several music tracks across a long talk, make gain-matched bed copies (measure each track, set to roughly 14 dB below dialogue loudness, add short fade-in and longer fade-out), lay them in sequence on alternating tracks with about 3 s overlaps, and cut the last bed to the program end with its own fade. Keep originals untouched in a project music folder.
 - Filter a localized low rumble with a timed high-pass (ffmpeg `enable='between(t,a,b)'`) starting and ending inside pauses.
+- When the user dislikes a music fit, offer options on separate named tracks (for example a spliced version of a liked track that loops its calm middle and lands its big section and ending at the program end, and generated tracks alternated with crossfades). Keep the unchosen option on a muted track.
