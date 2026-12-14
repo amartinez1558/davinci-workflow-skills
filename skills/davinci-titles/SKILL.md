@@ -43,3 +43,9 @@ Compare unrelated picture/audio, foreground/background layers, graphics timing a
 - Insert a Fusion title/composition at the playhead with all lower video tracks and audio locked so it lands on a free top track without rippling the edit; then `SetEnd` for duration and build the look in its Fusion comp.
 - Fusion has no DropShadow tool in scripting: duplicate the text in black, Blur it, offset it with a Transform and merge the white version on top. Animate reveals with BezierSpline keyframes on Merge Blend and a RectangleMask width for an accent line.
 - Verse overlays: put an Adjustment Clip on a top track, add a Fusion comp (it receives the footage as MediaIn), then Defocus plus a black Merge at ~60% and the wrapped text on top. Quote text from the speaker's own reading or a public-domain translation and label the reference.
+
+## Subtitles from a corrected transcript
+
+- Build one-line cues (about 42 characters) with a small break optimiser: break at sentence ends, commas and before conjunctions, never after weak words (the, of, a, to, my...), avoid cues under about 14 characters, then trim overlaps. Correct transcription errors with a project word list and align the corrected text to timed words.
+- Hide subtitles while an on-screen verse or quote title shows the same words.
+- `MediaPool.AppendToTimeline` with an imported SRT ignores recordFrame and appends after the timeline end; move cues with `TimelineItem.SetPosition({"startFrame": ...})`. Moving hundreds of cues is slow and can outlast a remote-call timeout: wait and verify instead of re-running the move.

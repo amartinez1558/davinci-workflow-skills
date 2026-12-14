@@ -51,3 +51,11 @@ If scripting or the UI stops responding, inspect the current state before retryi
 - To fade a clip in or out inside Fusion, route MediaIn into a Merge as the foreground and give the Merge a transparent Background tool (zero alpha) as the background; a Merge with no background renders black. Keyframe the Merge Blend.
 - Fusion keyframes on retimed or lower-frame-rate clips use the clip's own frame units, not timeline frames. Read the comp's render range and scale fade keys by that ratio, then check frames at the fade start, middle and end.
 - Verify graphics on rendered frames (still export or get_image) before declaring them done; if previews fail while a render is flagged in progress, clear the render first.
+
+## Image sequences, masks and grades on a new timeline
+
+- PNG sequences import at the project's default rate (often 59.94), not the timeline's. Set the pool clip's FPS to the timeline rate before placing animated graphics, or they play too fast and end early, leaving gaps.
+- A Fusion comp on a timeline item works in the clip's native frame (a 1080x1920 portrait clip gives a portrait comp). For rounded corners on portrait or 4:3 clips, a RectangleMask of Width 1 and Height 1 with a corner radius, on a Merge over a transparent Background, rounds the clip's own edges.
+- Prefer pre-rendered PNG sequences (lower thirds, quote titles, fades to black) over animated Fusion text; keep Fusion for live operations like a blur on a duplicated clip.
+- `SetCDL` applies, but a slope near 1.2 can be barely visible; verify brightening on a rendered frame before reporting it.
+- `CopyGrades` works across timelines (call it from the source item with target items from another timeline), which carries effects such as a vignette OFX.

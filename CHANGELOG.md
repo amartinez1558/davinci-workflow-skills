@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 — 2026-12-14
+
+- Added lessons from a second feedback round: dialogue speed-ups through an A/V intermediate, waveform-refined sentence-safe cuts and flub fixes, cross-timeline offsets and grades, image-sequence frame rates, rounded masks for portrait clips, one-line subtitle breaking and SRT placement, persistent render settings, music beds and timed rumble filtering, and per-round feedback tabs.
+
 ## 0.4.2 — 2026-12-13
 
 - Added lessons on crash-safe Fusion overlays (pre-made PNG text plus one live blur, Merge with transparent background for fades, source-frame keyframe units), late frame-rate/resolution changes via a nested timeline, render cleanup and verification, marker feedback handling, and handover sheets built from the final video.

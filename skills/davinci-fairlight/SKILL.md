@@ -46,3 +46,8 @@ Waveform agreement, loudness measurements, and successful decoding do not replac
 ## Program-audio pass (measured)
 
 Join cuts with 20 ms centered crossfades, then high-pass ~75 Hz, light denoise, gentle presence boost and low-mid cut, de-ess, ~2:1 compression and a limiter. Verify with ffmpeg ebur128 (target about -16 LUFS integrated for online sharing, true peak below -1 dBTP) and still do a listening pass.
+
+## Background music beds
+
+- For several music tracks across a long talk, make gain-matched bed copies (measure each track, set to roughly 14 dB below dialogue loudness, add short fade-in and longer fade-out), lay them in sequence on alternating tracks with about 3 s overlaps, and cut the last bed to the program end with its own fade. Keep originals untouched in a project music folder.
+- Filter a localized low rumble with a timed high-pass (ffmpeg `enable='between(t,a,b)'`) starting and ending inside pauses.

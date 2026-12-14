@@ -53,3 +53,5 @@ Report the final path, version, format, size, caption mode, checks performed, an
 - After stopping or cancelling a render, confirm Resolve no longer reports a render in progress before previewing frames or starting another job; delete cancelled jobs and any partial output files they left (ask before deleting).
 - When the user asks to restart version numbering, export the project and the render with the new number, remove superseded version files only with permission, and keep earlier stage files that are a different step.
 - Finish by checking the output with ffprobe (codec, size, frame rate, duration, audio) and a few extracted frames (graphics, a Ken Burns photo, the ending fade).
+- Render settings such as `VideoQuality` persist between jobs. Reset bitrate after rendering a high-quality intermediate or the delivery file becomes several times larger.
+- Burn subtitles in with `ExportSubtitle: True, SubtitleFormat: "BurnIn"` when the share target cannot show sidecars, and verify cues on frames of the encoded file (timeline stills may not show subtitles).
