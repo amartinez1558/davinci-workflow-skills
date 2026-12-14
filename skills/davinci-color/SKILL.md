@@ -46,3 +46,9 @@ State whether review used a calibrated display and whether every shot was checke
 ## Graded versus proxy files
 
 Keep graded H.265 files in a clearly named `h265-colored` folder and use those on the timeline. Balance clips by closed loop: grab a still, measure a neutral wall or known white, adjust, re-grab. Use a LUT only as a baseline, not as the whole grade.
+
+## iPhone HDR (HLG) clips in a Rec.709 timeline
+
+- In a non-managed DaVinci YRGB project, iPhone HDR clips (HEVC 10-bit, `color_transfer=arib-std-b67`, BT.2020) are read as Rec.709 and look flat, grey and desaturated. Probe every video b-roll file with ffprobe for `arib-std-b67` or `smpte2084` before delivery.
+- Convert them per clip: a node LUT doing HLG inverse OETF, HLG OOTF (system gamma 1.2), a BT.2020 to Rec.709 matrix, diffuse white (HLG 75%) mapped to about 0.8 with a soft shoulder, then Rec.709 gamma 2.4 encoding. Resolve's bundled "HLG to Gamma 2.4" LUT changes the curve only, not the gamut.
+- In LUT generator code, never reuse the input names `r`, `g`, `b` for constants (for example the HLG `b` coefficient); a shadowed channel gives a strong colour cast. Verify with a test LUT and a rendered frame.
