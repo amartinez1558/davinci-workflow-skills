@@ -2,6 +2,7 @@
 
 ## 0.4.5 — 2026-12-26
 
+- Added ending a video on a song's final hit (loop-length search, fade on the hit, tail over black).
 - Added lessons from a third feedback round: re-timing a finished timeline to a new dialogue speed by mapping and moving items, comp render ranges for non-24 fps clips, keyframe rescaling, grid-cell framing for zooms on named people, recovering transcript-dropped words, and burning restyled subtitles with a PNG overlay.
 
 ## 0.4.4 — 2026-12-14
